@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "skills": {
+    "api-security-best-practices": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "c8c4fb0ccb11d3d22b59f72115c8c5da6db3f930dfb71a7b93e3b7889f0c44fe"
+    },
+    "api-security-hardening": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "d6ce866c17f268a6eb86b7c2afc0c06178ca653cc8f655860a6997b4e6a11bcf"
+    },
+    "api-security-testing": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "b58813440375789e86e94f5442a54411adc1ce1ca7a40cc1e06e67b97b6fe4e7"
+    },
+    "auth-flow-validation": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "computedHash": "e87bf2c3c961fcc9f8d3b3b9e9b92ec1ce980a5622ab00f85752dae0702fb4be"
+    },
+    "authentication-patterns": {
+      "source": "melodic-software/claude-code-plugins",
+      "sourceType": "github",
+      "computedHash": "acf24834433a8fe8335db47509aeabeb7b899b6f3eb0bb6ba4de8414a010f4d1"
+    },
+    "caching-patterns": {
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github",
+      "computedHash": "9de90b5edd58c320c094c065e9f1e4a809a322b0c9540c3c3590fadc48f94b37"
+    },
+    "caching-strategy": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "705bd3b69590088e7946904a5c6d7c9974b0615152e568f0405a3ffe2d0cba19"
+    },
+    "docker-containerization": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "16d82830748801733720c1422c30924267886c71d7d3e41aaa41783534e7da77"
+    },
+    "docker-expert": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "b712d6d1a6ac8bc2b67e366571106e63cfcc6df7fe4596a326e39969a1999113"
+    },
+    "extract-design-system": {
+      "source": "arvindrk/extract-design-system",
+      "sourceType": "github",
+      "computedHash": "c66852c6bc6e0267dbcc9651fa698701387fc11c5058104bc33e67f495936f7e"
+    },
+    "fastify-best-practices": {
+      "source": "mcollina/skills",
+      "sourceType": "github",
+      "computedHash": "b3a771fa66bc5d8dac0af14e99e51fca2ff4a9add56f09d986778528bdf72c4c"
+    },
+    "fastify-typescript": {
+      "source": "mindrally/skills",
+      "sourceType": "github",
+      "computedHash": "d133948c2f5af7fbed1a559cd21a1cbb6abfb5ef25b90c7e3fd3064a422af993"
+    },
+    "frontend-security-basics": {
+      "source": "sanctifiedops/solana-skills",
+      "sourceType": "github",
+      "computedHash": "50ba4682ec03319775832294952b8f364f24132fe33d3341a83cdc41df60f912"
+    },
+    "jest-advanced": {
+      "source": "thebushidocollective/han",
+      "sourceType": "github",
+      "computedHash": "9ad0ce18ecb333afa488ec5ad1b37d6c34563405f936b069e0dc5d5e2dda3e2f"
+    },
+    "jwt-authentication": {
+      "source": "pluginagentmarketplace/custom-plugin-nodejs",
+      "sourceType": "github",
+      "computedHash": "be303e98bfc042fc4d261b1f37962b65579d92c442bea93c6326227393d2a99f"
+    },
+    "jwt-security": {
+      "source": "mindrally/skills",
+      "sourceType": "github",
+      "computedHash": "88b3f7d03223cf20e24598d231e667b13ba6bf9040fd490feafcd226356a9db1"
+    },
+    "langchain4j-testing-strategies": {
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github",
+      "computedHash": "fc5485c2cf654b9cc1bf84efbec466e0f91a4b2924593838b8c4d5740bce1107"
+    },
+    "latency-optimization": {
+      "source": "melodic-software/claude-code-plugins",
+      "sourceType": "github",
+      "computedHash": "8a99acb40d806c8ff257c81c0de6305d83621adfde10abea19362daa5659fe64"
+    },
+    "mysql": {
+      "source": "planetscale/database-skills",
+      "sourceType": "github",
+      "computedHash": "a74d7d018c4a9cfe4fd6e37f8758ef03272cde3f3dc2444c4f299636f4b3d275"
+    },
+    "mysql-best-practices": {
+      "source": "mindrally/skills",
+      "sourceType": "github",
+      "computedHash": "c393d46f0b1a4fec9795fd95c6f465f40528889b21451643ca7fd3c17ed89e3a"
+    },
+    "nextjs-advanced-routing": {
+      "source": "wsimmonds/claude-nextjs-skills",
+      "sourceType": "github",
+      "computedHash": "3c561dbbe90187b3adab7deccb025b4e10399e3cfb962e537a84d2672ee386b2"
+    },
+    "nextjs-architecture": {
+      "source": "89jobrien/steve",
+      "sourceType": "github",
+      "computedHash": "150233fc3ee85a505eb3b899ce9644de05028d32c0d235042db876948c8cbfe2"
+    },
+    "nextjs-best-practices": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "3c40a7ea604cdbee772bd7b3efe59aafd6fedf62252a76d43b9f835a6adc92cd"
+    },
+    "prometheus-expert": {
+      "source": "personamanagmentlayer/pcl",
+      "sourceType": "github",
+      "computedHash": "5e207257a72fd56cdd96931bec105bab2345d00a05df9d50cd8846e09b96f1b3"
+    },
+    "qe-risk-based-testing": {
+      "source": "proffesor-for-testing/agentic-qe",
+      "sourceType": "github",
+      "computedHash": "b5eec3ea859e8b9a4497d79b61a45bc52f7f1c25dc749353d5ed1079b9741313"
+    },
+    "query-caching-strategies": {
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github",
+      "computedHash": "bdd29592ec715eb432824d03df39db3bb03277419d9015471425fbd0956f8e17"
+    },
+    "react-hook-form-zod-shadcn": {
+      "source": "sortweste/frontend-skills",
+      "sourceType": "github",
+      "computedHash": "60c47ae4c31a8754bf8e135b608823b58bc622e01488a9273234be551e2565e7"
+    },
+    "react-patterns": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "computedHash": "4e01119633d94f9208c6cac5b728c96b020eef58d6373563616458c0ce1adb45"
+    },
+    "redis-cache-manager": {
+      "source": "jeremylongshore/claude-code-plugins-plus-skills",
+      "sourceType": "github",
+      "computedHash": "81f5abcaf6e8ef36fe5a797069848cfb61d2bd840cd2578605a961c9182c1cab"
+    },
+    "redux-toolkit": {
+      "source": "mindrally/skills",
+      "sourceType": "github",
+      "computedHash": "cceb1eb513c9e88802fd494d168d64029a690a5107d67b8f93ee2ff69faa061d"
+    },
+    "safe-action-advanced": {
+      "source": "next-safe-action/skills",
+      "sourceType": "github",
+      "computedHash": "a5f47b9bf259a72c0317571b9cfc19d709d65909ecbffa10808e79308315be78"
+    },
+    "sql-optimization": {
+      "source": "github/awesome-copilot",
+      "sourceType": "github",
+      "computedHash": "47c930907f25d67454ac8c2d155785eae3dce72242960d0c0e9ebf2ced9cd231"
+    },
+    "sql-optimization-patterns": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "computedHash": "7d20c24c6f52da9697d3e1c7d2f25cc560150de643d044a5f45e300bb78884fd"
+    },
+    "testing-api-security-with-owasp-top-10": {
+      "source": "mukul975/anthropic-cybersecurity-skills",
+      "sourceType": "github",
+      "computedHash": "ea21a60edd5f5dccfef5d336e034f225795be7280b8fb30729945888d35da44d"
+    },
+    "vitest-testing": {
+      "source": "existential-birds/beagle",
+      "sourceType": "github",
+      "computedHash": "32a15836d79d3d1c10c003f19155dfdd1288566dcfb8d18f32628670ce57a8a7"
+    },
+    "zod": {
+      "source": "pproenca/dot-skills",
+      "sourceType": "github",
+      "computedHash": "3307ca1bef37ac4f32264c971c2b54ca3191f4f248a820b2c1255fc045ceb125"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: backend-api-rules
+  namespace: monitoring
+  labels:
+    prometheus: kube-prometheus
+spec:
+  groups:
+  - name: backend_api_alerts
+    interval: 30s
+    rules:
+    # High error rate
+    - alert: BackendHighErrorRate
+      expr: |
+        sum(rate(http_requests_total{job="backend-api", status_code=~"5.."}[5m])) /
+        sum(rate(http_requests_total{job="backend-api"}[5m])) > 0.05
+      for: 5m
+      labels:
+        severity: warning
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API has high error rate"
+        description: "Backend API error rate is {{ $value | humanizePercentage }} (threshold: 5%)"
+
+    # High latency
+    - alert: BackendHighLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket{job="backend-api"}[5m])) by (le)
+        ) > 1
+      for: 10m
+      labels:
+        severity: warning
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API has high latency"
+        description: "Backend API 95th percentile latency is {{ $value }}s (threshold: 1s)"
+
+    # Service down
+    - alert: BackendServiceDown
+      expr: up{job="backend-api"} == 0
+      for: 1m
+      labels:
+        severity: critical
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API service is down"
+        description: "Backend API on {{ $labels.instance }} is down"
+
+    # High database query latency
+    - alert: BackendHighDatabaseLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(database_query_duration_seconds_bucket{job="backend-api"}[5m])) by (le, operation)
+        ) > 0.5
+      for: 10m
+      labels:
+        severity: warning
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API has high database query latency"
+        description: "Database {{ $labels.operation }} 95th percentile latency is {{ $value }}s (threshold: 0.5s)"
+
+    # High authentication failure rate
+    - alert: BackendHighAuthFailureRate
+      expr: |
+        sum(rate(authentication_attempts_total{job="backend-api", status="failure"}[5m])) /
+        sum(rate(authentication_attempts_total{job="backend-api"}[5m])) > 0.3
+      for: 5m
+      labels:
+        severity: warning
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API has high authentication failure rate"
+        description: "Authentication failure rate is {{ $value | humanizePercentage }} (threshold: 30%)"
+
+    # Rate limit hits
+    - alert: BackendHighRateLimitHits
+      expr: rate(rate_limit_hits_total{job="backend-api"}[5m]) > 10
+      for: 5m
+      labels:
+        severity: info
+        team: backend
+        service: backend-api
+      annotations:
+        summary: "Backend API experiencing high rate limit hits"
+        description: "Rate limit hits per second: {{ $value }}"
+
+  - name: backend_api_recording_rules
+    interval: 30s
+    rules:
+    # Request rate by route
+    - record: backend_api:http_requests:rate5m
+      expr: |
+        sum(rate(http_requests_total{job="backend-api"}[5m])) by (route, method)
+
+    # Error rate
+    - record: backend_api:http_requests:error_rate5m
+      expr: |
+        sum(rate(http_requests_total{job="backend-api", status_code=~"5.."}[5m])) /
+        sum(rate(http_requests_total{job="backend-api"}[5m]))
+
+    # Latency percentiles
+    - record: backend_api:http_request_duration:p50
+      expr: |
+        histogram_quantile(0.50,
+          sum(rate(http_request_duration_seconds_bucket{job="backend-api"}[5m])) by (le)
+        )
+
+    - record: backend_api:http_request_duration:p95
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket{job="backend-api"}[5m])) by (le)
+        )
+
+    - record: backend_api:http_request_duration:p99
+      expr: |
+        histogram_quantile(0.99,
+          sum(rate(http_request_duration_seconds_bucket{job="backend-api"}[5m])) by (le)
+        )
+
+    # Database query latency
+    - record: backend_api:database_query_duration:p95
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(database_query_duration_seconds_bucket{job="backend-api"}[5m])) by (le, operation)
+        )

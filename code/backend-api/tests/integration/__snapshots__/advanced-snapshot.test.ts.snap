@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Advanced Testing: Snapshot Testing > GET /api/v1/jobs/published should match response snapshot 1`] = `[]`;
+
+exports[`Advanced Testing: Snapshot Testing > GET /api/v1/jobs/trending should match response snapshot 1`] = `[]`;

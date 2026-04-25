@@ -1,0 +1,215 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: backend-api-alerts
+  namespace: production
+  labels:
+    app: backend-api
+    release: prometheus
+spec:
+  groups:
+  - name: backend-api-availability
+    interval: 30s
+    rules:
+    - alert: BackendServiceDown
+      expr: up{job="backend-api"} == 0
+      for: 1m
+      labels:
+        severity: critical
+        component: backend-api
+      annotations:
+        summary: "Backend API service is down"
+        description: "Backend API service {{ $labels.instance }} has been down for more than 1 minute."
+        runbook_url: "https://wiki.example.com/runbooks/backend-service-down"
+
+    - alert: BackendHighErrorRate
+      expr: |
+        sum(rate(http_requests_total{status_code=~"5.."}[5m])) /
+        sum(rate(http_requests_total[5m])) > 0.05
+      for: 5m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High error rate detected"
+        description: "Backend API error rate is {{ $value | humanizePercentage }} (threshold: 5%)"
+        runbook_url: "https://wiki.example.com/runbooks/high-error-rate"
+
+    - alert: BackendCriticalErrorRate
+      expr: |
+        sum(rate(http_requests_total{status_code=~"5.."}[5m])) /
+        sum(rate(http_requests_total[5m])) > 0.10
+      for: 2m
+      labels:
+        severity: critical
+        component: backend-api
+      annotations:
+        summary: "Critical error rate detected"
+        description: "Backend API error rate is {{ $value | humanizePercentage }} (threshold: 10%)"
+        runbook_url: "https://wiki.example.com/runbooks/critical-error-rate"
+
+  - name: backend-api-performance
+    interval: 30s
+    rules:
+    - alert: BackendHighLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le)
+        ) > 1
+      for: 10m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High API latency detected"
+        description: "Backend API P95 latency is {{ $value }}s (threshold: 1s)"
+        runbook_url: "https://wiki.example.com/runbooks/high-latency"
+
+    - alert: BackendVeryHighLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le)
+        ) > 3
+      for: 5m
+      labels:
+        severity: critical
+        component: backend-api
+      annotations:
+        summary: "Very high API latency detected"
+        description: "Backend API P95 latency is {{ $value }}s (threshold: 3s)"
+        runbook_url: "https://wiki.example.com/runbooks/very-high-latency"
+
+    - alert: BackendHighDatabaseLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(database_query_duration_seconds_bucket[5m])) by (le)
+        ) > 0.5
+      for: 10m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High database query latency"
+        description: "Database P95 query latency is {{ $value }}s (threshold: 0.5s)"
+        runbook_url: "https://wiki.example.com/runbooks/high-db-latency"
+
+  - name: backend-api-authentication
+    interval: 30s
+    rules:
+    - alert: BackendHighAuthFailureRate
+      expr: |
+        sum(rate(authentication_attempts_total{status="failure"}[5m])) /
+        sum(rate(authentication_attempts_total[5m])) > 0.3
+      for: 5m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High authentication failure rate"
+        description: "Authentication failure rate is {{ $value | humanizePercentage }} (threshold: 30%)"
+        runbook_url: "https://wiki.example.com/runbooks/high-auth-failure"
+
+    - alert: BackendBruteForceAttack
+      expr: |
+        sum(rate(authentication_attempts_total{status="failure"}[1m])) > 10
+      for: 2m
+      labels:
+        severity: critical
+        component: backend-api
+      annotations:
+        summary: "Possible brute force attack detected"
+        description: "High rate of failed authentication attempts: {{ $value }} failures/sec"
+        runbook_url: "https://wiki.example.com/runbooks/brute-force-attack"
+
+  - name: backend-api-rate-limiting
+    interval: 30s
+    rules:
+    - alert: BackendHighRateLimitHits
+      expr: |
+        sum(rate(rate_limit_hits_total[5m])) > 10
+      for: 5m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High rate limit hits"
+        description: "Rate limit is being hit {{ $value }} times/sec"
+        runbook_url: "https://wiki.example.com/runbooks/high-rate-limit"
+
+  - name: backend-api-resources
+    interval: 30s
+    rules:
+    - alert: BackendHighMemoryUsage
+      expr: |
+        process_resident_memory_bytes / 1024 / 1024 > 512
+      for: 10m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High memory usage"
+        description: "Backend API memory usage is {{ $value }}MB (threshold: 512MB)"
+        runbook_url: "https://wiki.example.com/runbooks/high-memory"
+
+    - alert: BackendHighCPUUsage
+      expr: |
+        rate(process_cpu_user_seconds_total[5m]) * 100 > 80
+      for: 10m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High CPU usage"
+        description: "Backend API CPU usage is {{ $value }}% (threshold: 80%)"
+        runbook_url: "https://wiki.example.com/runbooks/high-cpu"
+
+    - alert: BackendHighEventLoopLag
+      expr: |
+        nodejs_eventloop_lag_seconds > 1
+      for: 5m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High event loop lag"
+        description: "Node.js event loop lag is {{ $value }}s (threshold: 1s)"
+        runbook_url: "https://wiki.example.com/runbooks/event-loop-lag"
+
+    - alert: BackendDatabaseConnectionsHigh
+      expr: |
+        database_connections_active > 8
+      for: 10m
+      labels:
+        severity: warning
+        component: backend-api
+      annotations:
+        summary: "High database connections"
+        description: "Active database connections: {{ $value }} (threshold: 8/10)"
+        runbook_url: "https://wiki.example.com/runbooks/high-db-connections"
+
+  - name: backend-api-business-metrics
+    interval: 30s
+    rules:
+    - alert: BackendLowJobPublishRate
+      expr: |
+        sum(rate(http_requests_total{route="/api/v1/jobs", method="POST"}[1h])) < 0.01
+      for: 2h
+      labels:
+        severity: info
+        component: backend-api
+      annotations:
+        summary: "Low job publish rate"
+        description: "Job publish rate is {{ $value }} jobs/sec (expected: > 0.01)"
+        runbook_url: "https://wiki.example.com/runbooks/low-job-publish"
+
+    - alert: BackendNoJobViews
+      expr: |
+        sum(rate(http_requests_total{route=~"/api/v1/jobs/.*"}[1h])) < 0.1
+      for: 2h
+      labels:
+        severity: info
+        component: backend-api
+      annotations:
+        summary: "Low job view rate"
+        description: "Job view rate is {{ $value }} views/sec (expected: > 0.1)"
+        runbook_url: "https://wiki.example.com/runbooks/low-job-views"

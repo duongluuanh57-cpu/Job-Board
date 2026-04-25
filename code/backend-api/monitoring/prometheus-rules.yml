@@ -1,0 +1,32 @@
+groups:
+  - name: latency_budgets
+    rules:
+      # Alert on P99 violations (Critical)
+      - alert: LatencyBudgetViolationP99
+        expr: sum(rate(latency_budget_violations_total{budget_type="p99"}[5m])) by (route, method) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical Latency Budget Violation (P99) on {{ $labels.method }} {{ $labels.route }}"
+          description: "Endpoint {{ $labels.method }} {{ $labels.route }} has exceeded its P99 latency budget consistently for 1 minute."
+
+      # Alert on P95 violations (Warning)
+      - alert: LatencyBudgetViolationP95
+        expr: sum(rate(latency_budget_violations_total{budget_type="p95"}[5m])) by (route, method) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latency Budget Warning (P95) on {{ $labels.method }} {{ $labels.route }}"
+          description: "Endpoint {{ $labels.method }} {{ $labels.route }} is exceeding its P95 latency budget ( > 10% of requests)."
+
+      # Alert on P50 violations (Info/Warning)
+      - alert: LatencyBudgetViolationP50
+        expr: sum(rate(latency_budget_violations_total{budget_type="p50"}[5m])) by (route, method) > 0.2
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "Latency Budget Trend (P50) on {{ $labels.method }} {{ $labels.route }}"
+          description: "Endpoint {{ $labels.method }} {{ $labels.route }} is exceeding its P50 latency budget for more than 20% of requests over 10 minutes."
